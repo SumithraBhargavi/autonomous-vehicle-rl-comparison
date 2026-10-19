@@ -1,0 +1,55 @@
+{
+  "run_id": "urban_v3_final_reward_fixed",
+  "phase": "held_out",
+  "status": "completed",
+  "created_utc": "2026-10-07T06:14:41.171892+00:00",
+  "expected_models": 12,
+  "available_models": 12,
+  "missing_models": [],
+  "expected_episodes_for_available_models": 432,
+  "completed_episodes": 432,
+  "maps": [
+    "small_city_block",
+    "complex_intersections",
+    "residential"
+  ],
+  "model_seeds": [
+    101,
+    202,
+    303
+  ],
+  "evaluation_seeds": [
+    101,
+    202,
+    303
+  ],
+  "conditions": {
+    "clean": {
+      "sensor_noise": 0.0,
+      "beam_dropout": 0.0
+    },
+    "noise": {
+      "sensor_noise": 0.2,
+      "beam_dropout": 0.0
+    },
+    "dropout": {
+      "sensor_noise": 0.0,
+      "beam_dropout": 0.2
+    },
+    "combined": {
+      "sensor_noise": 0.2,
+      "beam_dropout": 0.2
+    }
+  },
+  "last_episode": {
+    "algorithm": "ddpg",
+    "model_seed": 303,
+    "map": "residential",
+    "condition": "combined",
+    "evaluation_seed": 303,
+    "terminal_reason": "offroad",
+    "load_mode": "full_checkpoint",
+    "checkpoint_sha256": "ce527f4f2edda779132be8f84d05a4dfc521ea701b8fbeef338239af9c68c793"
+  },
+  "finished_utc": "2026-10-07T07:03:37.564038+00:00"
+}

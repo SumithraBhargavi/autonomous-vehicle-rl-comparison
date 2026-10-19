@@ -1,0 +1,67 @@
+\chapter{Experimental Setup}
+
+\section{Introduction}
+To guarantee rigorous scientific reproducibility and prevent experimental contamination, all algorithmic comparisons were conducted under identical environmental configurations, fixed checkpoint lineages, and matched pseudo-random evaluation seeds. This chapter details the urban driving simulation, scenario specifications, model checkpoint provenance, and the evaluation protocol.
+
+\section{Simulation Environment: \texttt{urban\_v3}}
+The evaluation environment is the \texttt{urban\_v3} connected driving platform (\texttt{UrbanDrivingEnv}). Figure \ref{fig:urban_env} illustrates the visual simulation interface and live telemetry HUD.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/urban_environment.png}
+\caption{The \texttt{urban\_v3} Simulation Environment: Connected Urban Road Graph, Background Traffic, Pedestrian Crossing, and HUD Telemetry Display.}
+\label{fig:urban_env}
+\end{figure}
+
+The simulation features:
+\begin{itemize}
+    \item \textbf{Map Geometry:} Connected multi-segment road graph (\texttt{residential} topology) spanning 350 meters of route length with standard 6.0 m road width and curved transitions.
+    \item \textbf{Origin and Destination:} Start waypoint at \texttt{west\_end} ($x \approx 30.0, y \approx 70.0$) and goal waypoint at \texttt{east\_end} ($x \approx 310.0, y \approx 200.0$).
+    \item \textbf{Dynamic Traffic:} 3 dynamic non-ego passenger vehicles governed by the Intelligent Driver Model (IDM) \cite{treiber2000congested} and lane-following rules.
+    \item \textbf{Vulnerable Road Users (VRUs):} 1 crossing pedestrian agent with reactive lateral motion across the designated crosswalk.
+    \item \textbf{Static Roadway Obstacles:} 1 static roadside hazard requiring lateral collision avoidance maneuvers.
+    \item \textbf{Traffic Control Signals:} 1 signalized intersection with active 3-phase timing (Green $\to$ Amber $\to$ Red).
+\end{itemize}
+
+\section{Experimental Configuration Matrix}
+Table \ref{tab:exp_config} summarizes the complete system specification and experimental parameters.
+
+\input{tables/table_01_experiment_config.tex}
+
+\section{Model Checkpoint Provenance}
+Evaluated models were drawn exclusively from the final reward-fixed training run:
+\begin{center}
+\texttt{models/urban\_v3/runs/urban\_v3\_final\_reward\_fixed/}
+\end{center}
+For each algorithm (DQN, PPO, SAC, DDPG), three independent model training replicates were evaluated: \textbf{Seed 101, Seed 202, and Seed 303} (12 checkpoints total). All checkpoints were verified for architectural authenticity (e.g., DQN using \texttt{DQNPolicy}, PPO using \texttt{ActorCriticPolicy}, SAC using \texttt{SACPolicy}, and DDPG using \texttt{TD3Policy} via Stable-Baselines3 \cite{raffin2021stable}). No retraining or legacy benchmark checkpoints were used.
+
+\section{Evaluation Protocol}
+The study executes three distinct experimental protocols:
+
+\subsection{Experiment A: RAW RL Evaluation}
+Evaluates pure neural policy execution ($u_t = \pi_\theta(s_t)$) with zero supervisor intervention across 20 fixed episode seeds (\texttt{1001} to \texttt{1020}) for each of the 3 model training seeds:
+\begin{equation}
+4 \text{ algorithms} \times 3 \text{ model seeds} \times 20 \text{ episodes} = \mathbf{240 \text{ RAW Episodes}}
+\end{equation}
+
+\subsection{Experiment B: RL + Safety Supervisor Evaluation}
+Evaluates supervisor-assisted execution ($u_t = \mathcal{S}(\pi_\theta(s_t), s_t)$) across the exact same 20 episode seeds (\texttt{1001} to \texttt{1020}) and model seeds:
+\begin{equation}
+4 \text{ algorithms} \times 3 \text{ model seeds} \times 20 \text{ episodes} = \mathbf{240 \text{ RL + Safety Supervisor Episodes}}
+\end{equation}
+Because identical episode seeds and initial vehicle positions are used in Experiments A and B, every RAW episode forms an exact paired observation with its corresponding supervisor-assisted episode.
+
+\subsection{Experiment C: Sensory Fault-Tolerance Evaluation}
+To evaluate perception robustness, LiDAR observations are subjected to synthetic sensory degradation across four structured conditions:
+\begin{enumerate}
+    \item \textbf{Clean:} Nominal LiDAR range readings ($z_i \in [0, 1]$).
+    \item \textbf{Gaussian Noise:} Additive zero-mean Gaussian noise $\tilde{z}_i = \text{clip}(z_i + \mathcal{N}(0, 0.15^2), 0, 1)$.
+    \item \textbf{Beam Dropout:} Independent Bernoulli ray occlusions ($p = 0.20$), where occluded beams return maximum range $1.0$ (representing missing obstacle reflections).
+    \item \textbf{Combined Faults:} Simultaneous Gaussian noise ($\sigma = 0.15$) and beam dropouts ($p = 0.20$).
+\end{enumerate}
+
+The fault experiment evaluates 10 episode seeds (\texttt{1001} to \texttt{1010}) per model seed across all 4 algorithms in both RAW RL and RL + Safety Supervisor modes:
+\begin{equation}
+4 \text{ algos} \times 3 \text{ seeds} \times 10 \text{ eps} \times 4 \text{ conditions} \times 2 \text{ modes} = \mathbf{960 \text{ Condition Observations}}
+\end{equation}
+Across the complete evaluation suite, \textbf{1,200 uniquely simulated episodes} were executed.

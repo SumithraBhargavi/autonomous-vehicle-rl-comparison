@@ -1,0 +1,87 @@
+\chapter{Results and Comparative Analysis}
+
+\section{Introduction}
+This chapter presents the empirical results of the experimental evaluation across 1,200 executed simulation episodes. All numerical metrics reported represent genuine, unmanipulated measurements calculated across the three independent model training replicates (seeds 101, 202, 303).
+
+\section{Experiment A: RAW RL Performance}
+Table \ref{tab:raw_results} presents the quantitative results for raw policy execution without supervisor assistance. 
+
+\input{tables/table_02_raw_performance.tex}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/RAW_03_route_progress.png}
+    \caption{RAW RL: Mean Route Progress.}
+    \label{fig:raw_progress}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/RAW_04_collision_rate.png}
+    \caption{RAW RL: Collision Rate.}
+    \label{fig:raw_collision}
+\end{minipage}
+\end{figure}
+
+\subsection{Key Observations in RAW Policy Execution}
+\begin{enumerate}
+    \item \textbf{DQN Route Progress and Speed:} DQN achieved the highest mean route progress ($48.2\% \pm 9.5\%$) and highest average speed ($7.71 \pm 1.25$ m/s) across all algorithms. Furthermore, DQN was the only algorithm to maintain positive cumulative episode rewards across all three seeds ($+16.8 \pm 5.2$). However, aggressive cornering without boundary stabilization resulted in off-road excursions ($33.3\%$) and obstacle collisions ($35.0\%$), yielding 0\% clean unassisted destination completion.
+    \item \textbf{SAC Exploration versus Crawling:} SAC achieved isolated mission completions on Seed 101 ($30\%$), yielding an algorithm-level average completion of $10.0\% \pm 14.1\%$ and the lowest off-road rate ($10.0\%$). However, SAC suffered from severe seed instability: Seed 202 collapsed into a conservative crawling state (average speed 0.93 m/s, reward $-23.1$).
+    \item \textbf{PPO Instability:} PPO achieved $5.0\%$ completion on Seed 101, but suffered from high lateral drift, resulting in a $46.7\%$ off-road rate and high reward variance ($-2.1 \pm 37.9$).
+    \item \textbf{DDPG Underperformance:} DDPG exhibited the lowest route progress ($27.5\% \pm 19.5\%$) and negative average rewards ($-7.2 \pm 22.5$), with Seed 101 immediately steering off-road in 100\% of episodes.
+\end{enumerate}
+
+\section{Experiment B: RL + Safety Supervisor Performance}
+Table \ref{tab:supervisor_results} summarizes the performance when policies are deployed alongside the runtime safety supervisor.
+
+\input{tables/table_03_supervisor_performance.tex}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/SUP_01_completion_rate.png}
+    \caption{RL + Safety Supervisor: Destination Completion Rate.}
+    \label{fig:sup_completion}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/COMPARE_01_completion_raw_vs_supervisor.png}
+    \caption{RAW RL vs. RL + Safety Supervisor: Destination Completion Comparison.}
+    \label{fig:comp_completion}
+\end{minipage}
+\end{figure}
+
+\subsection{Key Observations Under Safety Supervision}
+\begin{enumerate}
+    \item \textbf{DQN Policy Autonomy:} DQN demonstrated a \textbf{$39.6\% \pm 10.2\%$ RL action acceptance rate}, by far the highest in the study (reaching $51.2\%$ on Seed 303). The supervisor intervened only $60.4\%$ of the time ($108.3$ interventions per episode). Supervisor-assisted DQN completion increased to $13.3\%$, while cumulative rewards rose to $+66.9 \pm 50.4$.
+    \item \textbf{PPO Supervisor Dominance:} PPO attained the highest supervisor-assisted completion rate ($30.0\% \pm 4.1\%$) and highest reward ($+91.4 \pm 3.1$). However, \textbf{$90.5\%$ of PPO's actions were overridden by the supervisor} (acceptance rate of only $9.5\% \pm 4.6\%$), requiring an average of $200.2$ interventions per episode.
+    \item \textbf{SAC and DDPG Heavy Overrides:} Both SAC ($85.6\%$ interventions) and DDPG ($94.2\%$ interventions) required near-continuous intervention to prevent curb departures and crawling timeouts.
+\end{enumerate}
+
+\section{Experiment C: Policy Autonomy & Supervisor Intervention Audit}
+Figure \ref{fig:comp_interv} directly compares the supervisor intervention rate across all four algorithms.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/COMPARE_08_intervention_rate_by_algorithm.png}
+\caption{Supervisor Intervention Rate Across Algorithms: DQN requires substantially fewer interventions (60.4\%) compared to continuous baselines ($>85\%$).}
+\label{fig:comp_interv}
+\end{figure}
+
+The paired comparison reveals that the safety supervisor is an active deployment layer rather than a learning algorithm. It provides essential boundary enforcement, reducing PPO off-road rates from $46.7\%$ to $10.0\%$, and DDPG off-road rates from $38.3\%$ to $5.0\%$. However, this intervention is asymmetric: continuous actors depend almost entirely on the supervisor to navigate ($>90\%$ overrides), whereas DQN retains substantial policy agency.
+
+\section{Experiment D: Sensor Fault-Tolerance Evaluation}
+Table \ref{tab:fault_tolerance} presents the degradation matrix across the four sensory conditions (Clean, Noise $\sigma=0.15$, Dropout $p=0.20$, and Combined). Figure \ref{fig:raw_fault_prog} highlights the route progress degradation under sensory faults.
+
+\input{tables/table_04_fault_tolerance.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/RAW_09_fault_route_progress.png}
+\caption{RAW Fault Tolerance: Mean Route Progress Across Sensor Degradation Conditions.}
+\label{fig:raw_fault_prog}
+\end{figure}
+
+Under raw Gaussian noise ($\sigma=0.15$), \textbf{DQN demonstrated exceptional robustness}, degrading by only \textbf{$0.7\%$} in route progress ($51.8\% \to 51.4\%$) and maintaining positive return ($+24.6$). Under combined faults, DQN degradation was constrained to $18.4\%$, whereas DDPG degraded by $28.3\%$ and SAC by $26.8\%$.

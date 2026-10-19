@@ -1,0 +1,1 @@
+timestep,seed,algorithm,dqn_action,applied_action,policy_steering,policy_longitudinal,applied_steering,applied_longitudinal,throttle,brake,speed,reward,total_reward,route_progress,destination_distance,traffic_light_state,safety_overrides,safety_override_count,supervisor_interventions,collision,off_road,destination_completed

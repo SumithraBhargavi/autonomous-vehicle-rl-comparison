@@ -1,0 +1,56 @@
+\chapter{Discussion}
+
+\section{Introduction}
+The empirical results across 1,200 evaluated episodes reveal critical trade-offs between policy representation, runtime safety supervision, and sensor fault tolerance. In this chapter, we analyze these findings, evaluate supervisor dominance versus policy agency, explain sensory degradation dynamics, and provide a scientifically grounded justification for selecting DQN as the primary demonstrator model.
+
+\section{Algorithm-wise Performance Profiles}
+
+\subsection{Deep Q-Network (DQN)}
+DQN demonstrated the strongest raw cruising performance and highest policy stability across training seeds:
+\begin{itemize}
+    \item \textbf{Raw Navigation Strength:} DQN achieved the highest raw route progress ($48.2\% \pm 9.5\%$) and highest average cruising velocity ($7.71 \pm 1.25$ m/s).
+    \item \textbf{Reward Consistency:} DQN was the \textbf{only algorithm to maintain uniform positive cumulative return} across all three training replicates ($+17.9, +10.0, +22.6$), exhibiting zero mode collapse or zero-speed freezing.
+    \item \textbf{Strongest Policy Agency:} Under runtime safety supervision, DQN exhibited an RL action acceptance rate of \textbf{$39.56\% \pm 10.18\%$}, requiring substantially fewer supervisor interventions ($108.3$ interventions per episode) than any continuous model.
+    \item \textbf{Sensory Noise Robustness:} Under Gaussian LiDAR noise ($\sigma = 0.15$), DQN degraded by merely \textbf{$0.7\%$}, proving highly resilient to real-world sensory imperfections.
+    \item \textbf{Observed Limitations:} Discrete steering transitions can overshoot high-curvature road bends, resulting in boundary departures ($33.3\%$) and zero unassisted clean completions without supervisory boundary nudges.
+\end{itemize}
+
+\subsection{Proximal Policy Optimization (PPO)}
+PPO was capable of executing smooth continuous steering along gentle road segments:
+\begin{itemize}
+    \item \textbf{High Supervisor-Assisted Performance:} Under runtime safety supervision, PPO achieved the highest destination completion rate ($30.0\% \pm 4.1\%$) and highest cumulative return ($+91.4 \pm 3.1$).
+    \item \textbf{High Supervisor Dependence:} However, internal audit reveals that \textbf{$90.5\%$ of PPO's actions were supervisor overrides} (only $9.5\%$ RL acceptance). In unassisted raw execution, PPO suffered from severe lateral drift, yielding a $46.7\%$ off-road rate and high return variance ($-2.1 \pm 37.9$).
+\end{itemize}
+
+\subsection{Soft Actor-Critic (SAC)}
+SAC demonstrated cautious exploration characteristics:
+\begin{itemize}
+    \item \textbf{Raw Completion & Low Off-Road Rate:} SAC demonstrated some raw completion capability ($10.0\% \pm 14.1\%$, reaching $30\%$ on Seed 101) and attained the lowest raw off-road departure rate ($10.0\% \pm 8.2\%$).
+    \item \textbf{Velocity Throttling Trap:} Maximum entropy exploration frequently drove continuous policies into conservative, low-velocity local optima (Seed 202 crawled at 0.93 m/s), resulting in lower supervisor-assisted completion ($3.3\% \pm 4.7\%$) than PPO or DQN.
+\end{itemize}
+
+\subsection{Deep Deterministic Policy Gradient (DDPG)}
+DDPG exhibited notable sensitivity to environmental complexity:
+\begin{itemize}
+    \item While DDPG performed adequately in an earlier single-corridor presentation scenario, the final rich multi-scenario benchmark revealed lower generalization capability.
+    \item DDPG recorded the lowest raw route progress ($27.5\% \pm 19.5\%$) and negative average rewards ($-7.2 \pm 22.5$).
+    \item Under supervision, DDPG exhibited the highest supervisor dependence in the study, with \textbf{$94.2\%$ of its actions overridden} (acceptance rate of only $5.8\% \pm 3.1\%$).
+\end{itemize}
+
+\section{Supervisor Dominance and Policy Agency}
+A critical conceptual distinction required for autonomous driving evaluation is that the safety supervisor is a \textbf{runtime deployment layer rather than a supervised-learning model}. It does not use labelled training targets, backpropagation, or policy-parameter updates. The independently trained RL policy proposes an action, which is then checked and, when necessary, overridden by the safety supervisor before execution.
+
+As detailed in Table \ref{tab:selection_rationale}, auditing the intervention rate reveals whether an autonomous vehicle is genuinely navigating via its learned policy or relying on heuristic intervention:
+\begin{itemize}
+    \item \textbf{DQN achieves Medium Policy Autonomy (39.6\% Acceptance):} The vehicle is actively driven by neural network commands nearly 40\% of the time (reaching 51.2\% on Seed 303).
+    \item \textbf{Continuous Actors Exhibit Very Low to Negligible Autonomy:} PPO (9.5\% acceptance) and DDPG (5.8\% acceptance) are overridden on $>90\%$ of frames. The supervisor actively conceals their boundary-tracking failures, meaning their high completion reflects supervisor competence rather than RL policy skill.
+\end{itemize}
+
+\input{tables/table_05_selection_rationale.tex}
+
+\section{Primary Demonstrator Model Selection Justification}
+Selecting a primary model for the final physical or simulation demonstrator requires an honest, objective trade-off evaluation:
+\begin{itemize}
+    \item \textbf{Trade-off Honesty:} PPO achieved the highest supervisor-assisted completion rate ($30.0\%$) and reward ($+91.4$). SAC achieved isolated clean raw completions ($10.0\%$). DDPG recorded the lowest raw collision rate ($21.7\%$). DQN did not win every individual metric.
+    \item \textbf{System-Level Selection Rationale:} DQN was selected as the primary demonstrator based on the combined criteria of raw route progress, policy autonomy, reward consistency, fault robustness, and integration behavior. This selection does not imply universal dominance across all evaluation metrics.
+\end{itemize}

@@ -1,0 +1,69 @@
+vehicle:
+  x: 0.0
+  y: 0.0
+  heading: 0.0
+  velocity: 0.0
+  acceleration: 0.0
+  steering_angle: 0.0
+  wheelbase: 2.8
+  max_steering_angle: 0.6
+  max_speed: 24.0
+  min_speed: 0.0
+  max_acceleration: 4.0
+  acceleration_limit: 4.0
+  max_brake: 8.0
+  braking_deceleration: 8.0
+  drag_coefficient: 0.12
+  rolling_resistance: 0.05
+  friction: 1.0
+  road_condition: NORMAL
+
+track:
+  track_id: TRACK_02
+  track_set: train
+  track_type: medium
+  width: 8.5
+  radius: 42.0
+  amplitude: 14.0
+  points: 2200
+
+lidar:
+  num_beams: 32
+  field_of_view: 4.71238898038469
+  max_range: 30.0
+
+traffic:
+  enabled: true
+  density: medium
+  behavior: constant_speed
+  max_vehicles: 4
+  speed_range: [2.0, 7.0]
+
+sensor_degradation:
+  gaussian_noise: 0.0
+  beam_dropout: 0.0
+  sector_dropout: 0.0
+  bias: 0.0
+  outlier_rate: 0.0
+  temporal_failure: 0.0
+
+reward:
+  center_weight: 1.5
+  progress_weight: 2.0
+  speed_weight: 0.6
+  steering_weight: 0.1
+  collision_penalty: -25.0
+  offroad_penalty: -20.0
+  lap_bonus: 40.0
+  alive_weight: 0.02
+  stability_weight: 0.05
+  cte_weight: 0.5
+
+training:
+  total_timesteps: 20000
+  eval_episodes: 10
+  algorithm: ppo
+  seed: 42
+  train_tracks: [TRACK_01, TRACK_02, TRACK_03]
+  validation_tracks: [TRACK_04]
+  test_tracks: [TRACK_05]

@@ -1,0 +1,86 @@
+# ==============================================================================
+# Python Virtual Environments & Interpreters
+# ==============================================================================
+.venv/
+.venv*/
+.python/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ==============================================================================
+# Bytecode, Caching & Testing Artifacts
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# ==============================================================================
+# IDEs & Operating System Artifacts
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ==============================================================================
+# Scratch Files & Temporary Text Dumps
+# ==============================================================================
+complete_file_list.txt
+project_tree.txt
+*.log
+
+# ==============================================================================
+# Heavy Training Artifacts (Replay Buffers & Intermediate Step Checkpoints)
+# Keep final models (model_final.zip, model_best.zip, best_model.zip)
+# ==============================================================================
+*replay_buffer.pkl
+checkpoint_*_steps.zip
+
+# ==============================================================================
+# Obsolete / Historical Training Checkpoints
+# ==============================================================================
+models/benchmark_gpu/
+models/pilot/
+models/audit/
+models/dqn/
+models/ppo/
+
+# ==============================================================================
+# Obsolete / Intermediate Result Runs & Prototype Dumps
+# ==============================================================================
+results/urban_v3/urban_v3_reward_fix_test/
+results/urban_v3/urban_v3_final_models/
+results/urban_v3/urban_v3_submission_20261005_200333/
+results/urban_v3/config_only/
+results/analysis_gpu_benchmark/
+results/final_demo/
+results/diagnostics/
+results/urban_model_audit/
+
+# Scratch & Temporary Result Assets
+results/gpu_benchmark_status.json
+results/latest_run.json
+results/urban_demo_errors.log
+results/environment_demo.png
+results/sensor_degradation_demo.png
+results/urban_demo_preview.png
+
+# ==============================================================================
+# Archived Documentation & Legacy Zips
+# ==============================================================================
+docs/archive/
+PROJECT_FINAL_STATUS.md
+RL_REPORT_TEAM_14(1).zip
+report_template_extracted/

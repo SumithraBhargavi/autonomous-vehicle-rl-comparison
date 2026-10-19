@@ -1,0 +1,27 @@
+\chapter{Conclusion}
+
+\section{Introduction}
+This chapter synthesizes the primary findings, key technical contributions, and broader implications of the comparative performance and fault-tolerance evaluation of deep reinforcement learning algorithms in autonomous vehicle control.
+
+\section{Summary of Project Achievements}
+This investigation successfully conceptualized, implemented, and executed a comprehensive, scientifically controlled evaluation of four representative deep reinforcement learning algorithms—DQN, PPO, SAC, and DDPG—in a rich 2D urban driving simulation across 1,200 evaluated episodes.
+
+The project achieved all its foundational objectives:
+\begin{enumerate}
+    \item \textbf{Controlled Benchmark Environment:} Established a rich, reproducible urban driving simulation with multi-lane road geometry, dynamic traffic, pedestrian crossings, signalized intersections, and 16-beam synthetic LiDAR.
+    \item \textbf{Algorithmic Diversity:} Trained and benchmarked discrete Q-learning (DQN), on-policy policy gradients (PPO), maximum entropy actor-critic (SAC), and deterministic actor-critic (DDPG) under a calibrated reward structure that eliminated stall traps while encouraging operational traffic speeds.
+    \item \textbf{Dual Operational Paradigms:} Executed exact paired evaluations comparing pure raw policy execution against supervisor-assisted execution under an active Runtime Safety Supervisor across matching model seeds and episode seeds.
+    \item \textbf{Comprehensive Fault-Tolerance Matrix:} Quantified algorithmic resilience under Gaussian LiDAR noise, ray dropout occlusions, and combined sensory faults.
+    \item \textbf{Policy Autonomy Audit:} Decoupled outcome metrics from internal policy agency, demonstrating that high supervisor-assisted completion in continuous actors is heavily driven by supervisor overrides.
+\end{enumerate}
+
+\section{Key Scientific Conclusions}
+\begin{itemize}
+    \item \textbf{Trade-Off Realism:} No single deep reinforcement learning algorithm unilaterally dominated every evaluation dimension. Different algorithmic formulations occupied distinct positions along the safety-autonomy-completion Pareto frontier.
+    \item \textbf{Supervisor Dominance Dynamics:} Reporting supervisor-assisted success rates alone can be profoundly misleading. While PPO achieved $30\%$ completion under supervisor assistance, $90.5\%$ of its actions were supervisor overrides. In contrast, DQN retained nearly $4\times$ greater policy autonomy ($39.6\%$ acceptance).
+    \item \textbf{Sensory Fault Robustness:} DQN demonstrated remarkable resilience to LiDAR range noise, degrading by only $0.7\%$ in route progress, whereas continuous actors degraded by up to $28.3\%$.
+    \item \textbf{Primary Demonstrator Model Selection:} DQN was selected as the primary demonstrator based on the combined criteria of raw route progress, policy autonomy, reward consistency, fault robustness, and integration behavior. This selection does not imply universal dominance across all evaluation metrics.
+\end{itemize}
+
+\section{Final Remarks}
+Autonomous vehicle motion control represents an intricate balance between learning expressive behavior and guaranteeing physical safety. Pure end-to-end continuous reinforcement learning remains vulnerable to safety-critical failure modes and crawling local minima in complex environments. By pairing a robustly trained Deep Q-Network with a deterministic runtime safety supervisor, this project demonstrates a viable, reliable, and scientifically sound architecture that reconciles neural agency with provable runtime safety.

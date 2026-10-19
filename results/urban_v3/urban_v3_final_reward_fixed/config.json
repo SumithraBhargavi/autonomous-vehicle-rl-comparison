@@ -1,0 +1,208 @@
+{
+  "run_id": "urban_v3_final_reward_fixed",
+  "created_utc": "2026-10-06T19:45:20.216592+00:00",
+  "algorithms": [
+    "dqn",
+    "ppo",
+    "sac",
+    "ddpg"
+  ],
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "timesteps_per_run": 200704,
+  "device": "auto",
+  "map_ids": [
+    "small_city_block",
+    "complex_intersections",
+    "residential"
+  ],
+  "training_scenarios": [
+    {
+      "map_id": "small_city_block",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 3,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 3,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.05,
+      "beam_dropout": 0.05,
+      "road_condition": "REDUCED_FRICTION"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 3,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 3,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.05,
+      "beam_dropout": 0.05,
+      "road_condition": "REDUCED_FRICTION"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 3,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 3,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.05,
+      "beam_dropout": 0.05,
+      "road_condition": "REDUCED_FRICTION"
+    }
+  ],
+  "evaluation_policy": "common deterministic evaluations; held-out severe degradation evaluated after training",
+  "environment_contract_version": "urban_v3",
+  "action_contract_version": "urban_actions_v3",
+  "trainer_arguments": {
+    "algorithms": [
+      "dqn",
+      "ppo",
+      "sac",
+      "ddpg"
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "timesteps": 200704,
+    "checkpoint_interval": 10000,
+    "eval_interval": 10000,
+    "eval_episodes": 3,
+    "device": "auto",
+    "maps": [
+      "small_city_block",
+      "complex_intersections",
+      "residential"
+    ],
+    "include_sensor_degradation": true,
+    "model_root": "models/urban_v3/runs",
+    "results_root": "results/urban_v3",
+    "run_id": "urban_v3_final_reward_fixed",
+    "resume": null,
+    "continue_run": false,
+    "prepare_only": false,
+    "results_dir": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\results\\urban_v3\\urban_v3_final_reward_fixed"
+  }
+}

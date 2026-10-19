@@ -1,0 +1,108 @@
+{
+  "run_id": "urban_v3_final_reward_fixed",
+  "status": "completed",
+  "planned_runs": 12,
+  "completed_runs": [
+    {
+      "algorithm": "dqn",
+      "seed": 101,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\dqn\\seed_101\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "dqn",
+      "seed": 202,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\dqn\\seed_202\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "dqn",
+      "seed": 303,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\dqn\\seed_303\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "ppo",
+      "seed": 101,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\ppo\\seed_101\\model_final.zip",
+      "device": "CPU"
+    },
+    {
+      "algorithm": "ppo",
+      "seed": 202,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\ppo\\seed_202\\model_final.zip",
+      "device": "CPU"
+    },
+    {
+      "algorithm": "ppo",
+      "seed": 303,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\ppo\\seed_303\\model_final.zip",
+      "device": "CPU"
+    },
+    {
+      "algorithm": "sac",
+      "seed": 101,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\sac\\seed_101\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "sac",
+      "seed": 202,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\sac\\seed_202\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "sac",
+      "seed": 303,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\sac\\seed_303\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "ddpg",
+      "seed": 101,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\ddpg\\seed_101\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "ddpg",
+      "seed": 202,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\ddpg\\seed_202\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    },
+    {
+      "algorithm": "ddpg",
+      "seed": 303,
+      "status": "completed",
+      "timesteps": 200704,
+      "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed\\ddpg\\seed_303\\model_final.zip",
+      "device": "CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)"
+    }
+  ],
+  "failed_runs": [],
+  "model_directory": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_final_reward_fixed",
+  "results_directory": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\results\\urban_v3\\urban_v3_final_reward_fixed",
+  "finished_utc": "2026-10-07T06:14:36.999796+00:00",
+  "postprocessing_exit_code": 0
+}

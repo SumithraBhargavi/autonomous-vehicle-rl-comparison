@@ -1,0 +1,48 @@
+\chapter{Introduction}
+\pagenumbering{arabic}
+
+\section{Background and Motivation}
+Autonomous vehicle (AV) navigation represents one of the most prominent frontiers in contemporary artificial intelligence and robotics engineering \cite{kiran2021deep}. Driving in real-world urban scenarios is fundamentally safety-critical: an ego vehicle must dynamically track structured lanes, negotiate multi-way intersections, adhere to changing traffic signals, and react gracefully to surrounding road users—including dynamic non-ego traffic, pedestrians, and static roadway hazards \cite{shalev2017formal}.
+
+Traditional motion planning architectures typically rely on hierarchical decomposition: route planning via graph search (e.g., A* or Dijkstra), behavioral decision-making via finite-state machines, and local trajectory tracking using Model Predictive Control (MPC) or proportional-integral-derivative (PID) controllers \cite{rajamani2011vehicle}. While modular and mathematically verifiable, these classical pipelines struggle with rule explosion, sensor noise sensitivity, and edge-case fragility in non-stationary multi-agent traffic environments.
+
+To address these limitations, Deep Reinforcement Learning (DRL) has emerged as a compelling paradigm that unifies perception and control into policy networks trained through environmental interaction \cite{mnih2015human, kiran2021deep}. By optimizing cumulative discounted returns under defined reward incentives, DRL agents can theoretically discover complex driving strategies without manual heuristic tuning.
+
+\section{Problem Statement}
+Despite notable successes in controlled benchmark environments, applying DRL to autonomous driving faces significant technical hurdles:
+\begin{enumerate}
+    \item \textbf{Exploration versus Safety Cliff:} In unconstrained policy exploration, catastrophic failures (such as high-speed collisions or driving off-road) terminate episodes with heavy negative penalties, frequently trapping continuous actors in conservative, zero-speed local minima (stall states).
+    \item \textbf{Action Space Disparity:} Literature frequently evaluates either discrete action formulations (e.g., DQN) or continuous action policies (e.g., PPO, SAC, DDPG) in isolation, obscuring direct comparative trade-offs under identical physical constraints.
+    \item \textbf{Sensory Fragility:} Real-world perception systems such as LiDAR are prone to Gaussian measurement noise, weather-induced beam occlusions, and hardware ray dropouts. Most DRL policies are evaluated exclusively on noiseless, pristine simulation data, leaving their operational fault-tolerance untested.
+    \item \textbf{Safety Verification versus Policy Agency:} Deploying safety intervention mechanisms (supervisors) can prevent collisions, but excessive intervention can reduce the RL agent to a spectator while a heuristic controller performs the actual navigation.
+\end{enumerate}
+
+Importantly, the safety supervisor investigated in this research is an active runtime deployment layer rather than a supervised-learning model. It does not use labelled training targets, backpropagation, or policy-parameter updates. The independently trained RL policy proposes an action, which is then checked and, when necessary, overridden by the safety supervisor before physical actuation.
+
+Thus, the central objective of this research is:
+\begin{quote}
+\textbf{\textit{``To conduct a rigorous, empirical comparative evaluation of DQN, PPO, SAC, and DDPG in a 2D urban driving simulation, investigating the trade-offs between policy autonomy, mission completion, runtime safety supervision, and sensory fault-tolerance under identical environmental constraints.''}}
+\end{quote}
+
+\section{Project Objectives}
+The specific objectives of this investigation are:
+\begin{itemize}
+    \item To implement a unified, reproducible 2D urban simulation environment (\texttt{urban\_v3}) featuring realistic kinematic bicycle dynamics, multi-lane road curvature, signalized intersections, dynamic traffic, pedestrian crossings, and synthetic 16-beam LiDAR perception.
+    \item To train and benchmark four distinct deep reinforcement learning algorithms—DQN (discrete), PPO (on-policy actor-critic), SAC (maximum entropy off-policy), and DDPG (deterministic policy gradient)—under calibrated reward dynamics that eliminate stall traps while encouraging operational traffic speeds.
+    \item To design and integrate a deterministic \textbf{Runtime Safety Supervisor} that monitors time-to-collision (TTC) envelopes, road boundaries, and signal compliance without modifying frozen model weights.
+    \item To execute a strictly controlled 1,200-episode evaluation suite comparing raw policy execution against supervisor-assisted execution across identical model training seeds and scenario initializations.
+    \item To systematically stress-test all policies against sensory fault injections (Gaussian LiDAR noise, random ray dropouts, and combined faults) to quantify algorithmic degradation.
+    \item To objectively evaluate policy autonomy versus supervisor dependence and scientifically defend the selection of the primary final demonstrator model.
+\end{itemize}
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2 (Literature Review):} Reviews foundational deep reinforcement learning algorithms, autonomous vehicle control literature, safe reinforcement learning via shielding, and fault-tolerance paradigms.
+    \item \textbf{Chapter 3 (Methodology):} Formulates the Markov Decision Process (MDP), defines state and action spaces, details vehicle kinematic physics, presents the calibrated reward structure, and formalizes the runtime safety supervisor architecture.
+    \item \textbf{Chapter 4 (Experimental Setup):} Describes the urban simulation environment, road topologies, non-ego actor configurations, checkpoint training lineage, and the controlled evaluation protocol.
+    \item \textbf{Chapter 5 (Results and Comparative Analysis):} Details the empirical outcomes of Experiments A (RAW RL), B (RL + Safety Supervisor), and C (Fault-Tolerance), supported by editable LaTeX tables and key publication figures.
+    \item \textbf{Chapter 6 (Discussion):} Analyzes algorithmic trade-offs, quantifies supervisor dominance, assesses sensory degradation, and provides a scientifically grounded justification for selecting DQN as the primary demonstrator.
+    \item \textbf{Chapter 7 (Limitations and Future Work):} Acknowledges simulation and modeling constraints while identifying future research directions.
+    \item \textbf{Chapter 8 (Conclusion):} Summarizes the primary conclusions and project contributions.
+\end{itemize}

@@ -1,0 +1,447 @@
+{
+  "algorithm": "dqn",
+  "seed": 101,
+  "additional_timesteps": 200704,
+  "device": "cuda",
+  "map_ids": [
+    "small_city_block",
+    "complex_intersections",
+    "residential"
+  ],
+  "observation_contract_version": "urban_v3",
+  "environment_contract_version": "urban_v3",
+  "action_contract_version": "urban_actions_v3",
+  "observation_features": [
+    "lidar_00",
+    "lidar_01",
+    "lidar_02",
+    "lidar_03",
+    "lidar_04",
+    "lidar_05",
+    "lidar_06",
+    "lidar_07",
+    "lidar_08",
+    "lidar_09",
+    "lidar_10",
+    "lidar_11",
+    "lidar_12",
+    "lidar_13",
+    "lidar_14",
+    "lidar_15",
+    "lidar_16",
+    "lidar_17",
+    "lidar_18",
+    "lidar_19",
+    "lidar_20",
+    "lidar_21",
+    "lidar_22",
+    "lidar_23",
+    "lidar_24",
+    "lidar_25",
+    "lidar_26",
+    "lidar_27",
+    "lidar_28",
+    "lidar_29",
+    "lidar_30",
+    "lidar_31",
+    "speed",
+    "steering",
+    "signed_route_cte",
+    "route_heading_error",
+    "route_progress",
+    "destination_distance",
+    "destination_bearing",
+    "next_maneuver_angle",
+    "next_maneuver_distance",
+    "signal_red",
+    "signal_yellow",
+    "signal_green",
+    "signal_none",
+    "signal_distance",
+    "pedestrian_distance",
+    "pedestrian_longitudinal",
+    "pedestrian_lateral",
+    "pedestrian_present"
+  ],
+  "observation_width": 50,
+  "action_contract": "urban_dqn_v3",
+  "urban_dqn_actions": [
+    [
+      -1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.1
+    ],
+    [
+      -1.0,
+      0.2
+    ],
+    [
+      -1.0,
+      0.45
+    ],
+    [
+      -1.0,
+      0.7
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -0.6666666666666667,
+      0.0
+    ],
+    [
+      -0.6666666666666667,
+      0.1
+    ],
+    [
+      -0.6666666666666667,
+      0.2
+    ],
+    [
+      -0.6666666666666667,
+      0.45
+    ],
+    [
+      -0.6666666666666667,
+      0.7
+    ],
+    [
+      -0.6666666666666667,
+      1.0
+    ],
+    [
+      -0.33333333333333337,
+      0.0
+    ],
+    [
+      -0.33333333333333337,
+      0.1
+    ],
+    [
+      -0.33333333333333337,
+      0.2
+    ],
+    [
+      -0.33333333333333337,
+      0.45
+    ],
+    [
+      -0.33333333333333337,
+      0.7
+    ],
+    [
+      -0.33333333333333337,
+      1.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.1
+    ],
+    [
+      0.0,
+      0.2
+    ],
+    [
+      0.0,
+      0.45
+    ],
+    [
+      0.0,
+      0.7
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.33333333333333326,
+      0.0
+    ],
+    [
+      0.33333333333333326,
+      0.1
+    ],
+    [
+      0.33333333333333326,
+      0.2
+    ],
+    [
+      0.33333333333333326,
+      0.45
+    ],
+    [
+      0.33333333333333326,
+      0.7
+    ],
+    [
+      0.33333333333333326,
+      1.0
+    ],
+    [
+      0.6666666666666665,
+      0.0
+    ],
+    [
+      0.6666666666666665,
+      0.1
+    ],
+    [
+      0.6666666666666665,
+      0.2
+    ],
+    [
+      0.6666666666666665,
+      0.45
+    ],
+    [
+      0.6666666666666665,
+      0.7
+    ],
+    [
+      0.6666666666666665,
+      1.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.1
+    ],
+    [
+      1.0,
+      0.2
+    ],
+    [
+      1.0,
+      0.45
+    ],
+    [
+      1.0,
+      0.7
+    ],
+    [
+      1.0,
+      1.0
+    ]
+  ],
+  "urban_dqn_action_semantics": {
+    "steering_bins": [
+      -1.0,
+      -0.6666666666666666,
+      -0.3333333333333333,
+      0.0,
+      0.3333333333333333,
+      0.6666666666666666,
+      1.0
+    ],
+    "longitudinal_commands": [
+      0.0,
+      0.1,
+      0.2,
+      0.45,
+      0.7,
+      1.0
+    ],
+    "longitudinal_mapping": "v2 preserved: 0=full brake, 0.1=half brake, 0.2=coast, 0.45=31.25% throttle, 0.7=62.5% throttle, 1=full throttle"
+  },
+  "continuous_action_mapping": null,
+  "training_scenarios": [
+    {
+      "map_id": "small_city_block",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 3,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 3,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "small_city_block",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.05,
+      "beam_dropout": 0.05,
+      "road_condition": "REDUCED_FRICTION"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 3,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 3,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.05,
+      "beam_dropout": 0.05,
+      "road_condition": "REDUCED_FRICTION"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 3,
+      "pedestrians": 0,
+      "obstacles": 0,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 1,
+      "pedestrians": 0,
+      "obstacles": 3,
+      "traffic": "low",
+      "gaussian_noise": 0.0,
+      "beam_dropout": 0.0,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.05,
+      "beam_dropout": 0.05,
+      "road_condition": "REDUCED_FRICTION"
+    }
+  ],
+  "model_selection_scenarios": [
+    {
+      "map_id": "small_city_block",
+      "vehicles": 5,
+      "pedestrians": 2,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.1,
+      "beam_dropout": 0.1,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "complex_intersections",
+      "vehicles": 5,
+      "pedestrians": 4,
+      "obstacles": 1,
+      "traffic": "medium",
+      "gaussian_noise": 0.1,
+      "beam_dropout": 0.1,
+      "road_condition": "NORMAL"
+    },
+    {
+      "map_id": "residential",
+      "vehicles": 3,
+      "pedestrians": 2,
+      "obstacles": 2,
+      "traffic": "low",
+      "gaussian_noise": 0.1,
+      "beam_dropout": 0.1,
+      "road_condition": "NORMAL"
+    }
+  ],
+  "best_model_selection": "validation destination success minus collision/off-road/red-light/overshoot rates; route completion tie-break",
+  "resume_from": null,
+  "resume_checkpoint_sha256": null,
+  "effective_timesteps": 200704
+}

@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{Overall Algorithm Performance Profiles, Autonomy Audit, and Selection Rationale}
+\label{tab:selection_rationale}
+\small
+\begin{tabular}{|l|p{3.2cm}|p{3.2cm}|c|p{4.2cm}|}
+\hline
+\textbf{Algorithm} & \textbf{Primary Strengths} & \textbf{Observed Limitations} & \textbf{RL Autonomy} & \textbf{Project Role \& Selection Status} \\
+\hline
+\textbf{DQN} & 
+Highest raw route progress (48.2\%), positive reward across all 3 seeds (+16.8), high cruising speed (7.7 m/s), 0.7\% noise degradation. & 
+Discrete steering induces cornering overshoots; 0\% unassisted clean completion. & 
+\textbf{Medium} (39.6\% Acceptance) & 
+\textbf{Selected as Primary Final Demonstrator} based on combined criteria of policy autonomy, reward consistency, and noise robustness. \\
+\hline
+\textbf{PPO} & 
+Highest supervisor-assisted completion (30.0\%), highest assisted reward (+91.4), smooth straight-line tracking. & 
+High raw off-road rate (46.7\%); heavy supervisor reliance (90.5\% overrides). & 
+\textbf{Very Low} (9.5\% Acceptance) & 
+Benchmark baseline illustrating effective safety-shield synergy, but low autonomous policy agency. \\
+\hline
+\textbf{SAC} & 
+Demonstrated raw completion capability (10.0\%); lowest raw off-road departure rate (10.0\%). & 
+Exploration entropy induces velocity throttling/stalls; lower assisted completion (3.3\%). & 
+\textbf{Low} (14.4\% Acceptance) & 
+Comparative continuous baseline demonstrating conservative exploration trade-offs. \\
+\hline
+\textbf{DDPG} & 
+Effective in isolated single-seed runs; lowest raw collision rate (21.7\%). & 
+Lowest raw route progress (27.5\%); negative returns (-7.2); highest supervisor override (94.2\%). & 
+\textbf{Negligible} (5.8\% Acceptance) & 
+Comparative deterministic baseline showing sensitivity to urban multi-scenario generalization. \\
+\hline
+\end{tabular}
+\end{table}

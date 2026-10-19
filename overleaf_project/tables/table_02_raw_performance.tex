@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Final RAW RL Performance (Clean Scenario, 240 Total Episodes, Zero Supervisor Assistance)}
+\label{tab:raw_results}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Completion} & \textbf{Success} & \textbf{Route Progress} & \textbf{Collision} & \textbf{Off-road} & \textbf{Speed (m/s)} & \textbf{Reward} \\
+\hline
+\textbf{DQN}  & 0.0\% $\pm$ 0.0\%  & 0.0\% $\pm$ 0.0\%  & \textbf{48.2\% $\pm$ 9.5\%} & 35.0\% $\pm$ 25.5\% & 33.3\% $\pm$ 33.2\% & \textbf{7.71 $\pm$ 1.25} & \textbf{+16.8 $\pm$ 5.2} \\
+\textbf{PPO}  & 5.0\% $\pm$ 7.1\%  & 5.0\% $\pm$ 7.1\%  & 35.0\% $\pm$ 8.2\%          & 38.3\% $\pm$ 43.7\% & 46.7\% $\pm$ 36.8\% & 6.64 $\pm$ 1.86          & -2.1 $\pm$ 37.9          \\
+\textbf{SAC}  & \textbf{10.0\% $\pm$ 14.1\%} & \textbf{10.0\% $\pm$ 14.1\%} & 36.5\% $\pm$ 11.2\% & 33.3\% $\pm$ 23.6\% & \textbf{10.0\% $\pm$ 8.2\%}  & 4.51 $\pm$ 3.27          & +9.4 $\pm$ 38.5          \\
+\textbf{DDPG} & 0.0\% $\pm$ 0.0\%  & 0.0\% $\pm$ 0.0\%  & 27.5\% $\pm$ 19.5\%         & \textbf{21.7\% $\pm$ 27.2\%} & 38.3\% $\pm$ 43.7\% & 4.38 $\pm$ 2.24          & -7.2 $\pm$ 22.5          \\
+\hline
+\end{tabular}
+\end{table}

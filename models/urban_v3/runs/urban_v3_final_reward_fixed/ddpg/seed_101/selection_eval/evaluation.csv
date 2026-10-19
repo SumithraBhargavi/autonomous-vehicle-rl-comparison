@@ -1,0 +1,22 @@
+timesteps,episodes,success_rate,collision_rate,offroad_rate,overshoot_rate,traffic_light_violation_rate,mean_route_completion,mean_duration_s,mean_reward,safety_override_counts,selection_score
+10000,3,0.0,0.0,1.0,0.0,0.0,0.053635643347762586,29.400000000000006,51.92185450796617,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94636435665224
+20000,3,0.0,0.0,0.3333333333333333,0.0,0.0,0.05260458480357897,57.73333333333333,-16.175558658616392,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-33.28072874852975
+30000,3,0.0,0.0,1.0,0.0,0.0,0.05257100951301771,18.633333333333336,42.73547645683531,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94742899048698
+40000,3,0.0,0.0,1.0,0.0,0.0,0.05272961358495019,19.76666666666667,50.227224240145894,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94727038641506
+50000,3,0.0,0.0,1.0,0.0,0.0,0.052621535201494936,17.6,38.47664817408435,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.9473784647985
+60000,3,0.0,0.0,1.0,0.0,0.0,0.0527768243501451,18.033333333333335,24.925891493274296,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94722317564985
+70000,3,0.0,0.0,1.0,0.0,0.0,0.052973206770589865,21.233333333333334,41.80665108145369,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94702679322941
+80000,3,0.0,0.0,1.0,0.0,0.0,0.05307413817674439,24.066666666666666,20.6729641533026,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94692586182326
+90000,3,0.0,0.0,1.0,0.0,0.0,0.05327510284539432,25.400000000000002,18.73502463784202,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94672489715461
+100000,3,0.0,0.0,1.0,0.0,0.0,0.05354521351091981,27.3,-20.14250330938877,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94645478648908
+110000,3,0.0,0.0,1.0,0.0,0.0,0.053773917955834784,33.93333333333334,-29.54557615208798,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94622608204416
+120000,3,0.0,0.0,1.0,0.0,0.0,0.053635074227439176,29.233333333333334,-33.80106263901505,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94636492577256
+130000,3,0.0,0.0,1.0,0.0,0.0,0.053677995270031385,25.8,-53.45605229295908,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94632200472996
+140000,3,0.0,0.0,1.0,0.0,0.0,0.0537529702174973,27.0,-42.47039305159144,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.9462470297825
+150000,3,0.0,0.0,1.0,0.0,0.0,0.053078462344503974,16.233333333333334,28.124205052544614,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.9469215376555
+160000,3,0.0,0.0,1.0,0.0,0.0,0.05302200413775567,13.633333333333333,16.657685236735738,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94697799586224
+170000,3,0.0,0.0,1.0,0.0,0.0,0.05306047609707182,13.4,13.989883674820296,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94693952390293
+180000,3,0.0,0.0,1.0,0.0,0.0,0.053141776288263075,12.266666666666667,9.124953082403438,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94685822371174
+190000,3,0.0,0.0,1.0,0.0,0.0,0.052717690033784716,13.466666666666667,14.89042718179339,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94728230996621
+200000,3,0.0,0.0,1.0,0.0,0.0,0.05278753514585208,13.200000000000003,12.403333888958306,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.94721246485415
+200704,3,0.0,0.0,1.0,0.0,0.0,0.052772924422205436,13.800000000000002,15.896212476686799,"{""obstacle_braking"": 0, ""obstacle_steering"": 0, ""traffic_signal_braking"": 0}",-99.9472270755778

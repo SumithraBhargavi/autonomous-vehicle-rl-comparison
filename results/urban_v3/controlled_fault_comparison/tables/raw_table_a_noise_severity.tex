@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{RAW RL: Route Progress and Degradation Across Gaussian LiDAR Noise Severities}
+\label{tab:raw_noise_severity}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Clean} & \textbf{Noise 10} & \textbf{$\Delta$ PP} & \textbf{Noise 25} & \textbf{$\Delta$ PP} & \textbf{Noise 50} & \textbf{$\Delta$ PP} \\
+\hline
+\textbf{DQN} & 48.2\% & 47.5\% & +0.6 & 52.7\% & -4.5 & 45.9\% & +2.2 \\
+\textbf{PPO} & 35.0\% & 44.3\% & -9.3 & 43.5\% & -8.5 & 37.2\% & -2.1 \\
+\textbf{SAC} & 36.5\% & 35.9\% & +0.6 & 30.6\% & +5.9 & 26.7\% & +9.8 \\
+\textbf{DDPG} & 27.5\% & 28.9\% & -1.3 & 25.5\% & +2.0 & 27.7\% & -0.2 \\
+\hline
+\end{tabular}
+\end{table}

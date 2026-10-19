@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{RAW RL: Route Progress and Degradation Across LiDAR Beam Dropout Severities}
+\label{tab:raw_dropout_severity}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Clean} & \textbf{Drop 10} & \textbf{$\Delta$ PP} & \textbf{Drop 25} & \textbf{$\Delta$ PP} & \textbf{Drop 50} & \textbf{$\Delta$ PP} \\
+\hline
+\textbf{DQN} & 48.2\% & 41.8\% & +6.4 & 41.5\% & +6.6 & 31.2\% & +16.9 \\
+\textbf{PPO} & 35.0\% & 42.5\% & -7.4 & 38.5\% & -3.5 & 29.6\% & +5.4 \\
+\textbf{SAC} & 36.5\% & 27.6\% & +8.9 & 24.1\% & +12.4 & 10.0\% & +26.5 \\
+\textbf{DDPG} & 27.5\% & 21.1\% & +6.4 & 16.9\% & +10.7 & 11.6\% & +16.0 \\
+\hline
+\end{tabular}
+\end{table}

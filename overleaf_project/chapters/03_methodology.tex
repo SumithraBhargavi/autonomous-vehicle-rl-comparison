@@ -1,0 +1,75 @@
+\chapter{Methodology}
+
+\section{Introduction}
+This chapter formalizes the Markov Decision Process (MDP) for urban autonomous vehicle navigation, details the vehicle kinematic model, specifies the observation and action spaces across all four algorithms, defines the calibrated reward function, and details the architecture of the runtime safety supervisor.
+
+\section{System Architecture}
+The overall system architecture comprises three interconnected functional layers: the simulation environment with synthetic LiDAR perception, the deep reinforcement learning policy network, and the runtime safety supervisor filter. Figure \ref{fig:system_arch} illustrates the complete data flow.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/system_architecture.png}
+\caption{System Architecture: Perception, Deep RL Policy Execution, Runtime Safety Supervision, and Vehicle Kinematic Actuation.}
+\label{fig:system_arch}
+\end{figure}
+
+\section{Kinematic Vehicle Dynamics}
+The ego vehicle motion is governed by a continuous kinematic bicycle model with tire steering limits, aerodynamic drag, and longitudinal acceleration constraints \cite{rajamani2011vehicle}:
+\begin{align}
+\dot{x} &= v \cos(\psi + \beta) \\
+\dot{y} &= v \sin(\psi + \beta) \\
+\dot{\psi} &= \frac{v}{L_w} \cos(\beta) \tan(\delta) \\
+\dot{v} &= a - c_{\text{drag}} v^2
+\end{align}
+where $(x, y)$ denotes vehicle center coordinates, $\psi$ is vehicle heading, $v$ is linear velocity, $\delta \in [-\delta_{\max}, \delta_{\max}]$ is front wheel steering angle, $L_w = 2.5$ m is the wheelbase, and $\beta = \arctan\left(\frac{l_r}{L_w} \tan(\delta)\right)$ represents the sideslip angle. The control input vector comprises longitudinal acceleration/braking $a$ and steering rate $\dot{\delta}$.
+
+\section{MDP Formulation}
+
+\subsection{Observation Space}
+The observation vector $s_t \in \mathbb{R}^{27}$ perceived by the ego agent encapsulates:
+\begin{itemize}
+    \item \textbf{LiDAR Array ($\mathbb{R}^{16}$):} A 360-degree synthetic LiDAR array emitting 16 rays with a 40-meter sensing range, normalized to $[0, 1]$ where 0 denotes contact and 1 denotes clear path.
+    \item \textbf{Ego Telemetry ($\mathbb{R}^3$):} Current linear speed $v$ (normalized to $[0, 15]$ m/s), steering angle $\delta$, and lateral road offset.
+    \item \textbf{Route Guidance ($\mathbb{R}^4$):} Normalized distance and bearing to the current active waypoint and lookahead waypoint along the planned path.
+    \item \textbf{Traffic Signal Telemetry ($\mathbb{R}^4$):} Distance to the upcoming traffic signal, current light phase, and relative signal orientation.
+\end{itemize}
+
+\subsection{Action Spaces}
+To support both discrete and continuous algorithmic families, two distinct action interfaces are formalized:
+\begin{enumerate}
+    \item \textbf{Discrete Action Space (DQN):} Action $a_t \in \{0, 1, \dots, 8\}$ mapped to nine discrete combinations of steering $\in \{-\text{left}, \text{straight}, +\text{right}\}$ and longitudinal control $\in \{\text{brake}, \text{coast}, \text{accelerate}\}$.
+    \item \textbf{Continuous Action Space (PPO, SAC, DDPG):} Action vector $a_t = [\delta_{\text{cmd}}, a_{\text{cmd}}]^T \in [-1, 1]^2$, where $\delta_{\text{cmd}}$ maps linearly to steering angle $[-\delta_{\max}, \delta_{\max}]$ and $a_{\text{cmd}}$ maps to throttle and braking $[-a_{\text{brake}}, a_{\text{accel}}]$.
+\end{enumerate}
+
+\section{Calibrated Reward Function}
+In early experimental iterations of the urban simulation, agents frequently fell victim to a ``reward cliff'' where high collision ($-100.0$) and off-road ($-50.0$) penalties dominated, while stall timeout penalties ($-15.0$) had a discounted return of only $\approx -10.45$. This dynamic caused policies to learn zero-throttle crawling as a safe local optimum. 
+
+To resolve this, the reward function was calibrated to establish a strictly progressive gradient:
+\begin{equation}
+R_t = R_{\text{progress}} + R_{\text{cruise}} + R_{\text{lane}} - R_{\text{collision}} - R_{\text{offroad}} - R_{\text{stall}}
+\end{equation}
+where:
+\begin{itemize}
+    \item $R_{\text{progress}} = k_{\text{prog}} \Delta d_{\text{goal}}$ rewards positive forward displacement along the route corridor.
+    \item $R_{\text{cruise}} = 0.25 \times v$ provides a continuous positive incentive for maintaining operational traffic speed.
+    \item $R_{\text{lane}} = -0.1 \times d_{\text{center}}^2$ penalizes lateral deviation from lane center.
+    \item $R_{\text{collision}} = -100.0$ applies upon contact with vehicles, pedestrians, or obstacles.
+    \item $R_{\text{offroad}} = -50.0$ applies upon crossing curb boundaries.
+    \item $R_{\text{stall}} = -60.0$ applies upon episode timeout with insufficient forward progress, ensuring that crawling is strictly worse than attempting navigation.
+\end{itemize}
+
+\section{Runtime Safety Supervisor Architecture}
+The safety supervisor investigated in this research is an active runtime deployment layer rather than a supervised-learning model. It does not use labelled training targets, backpropagation, or policy-parameter updates. The independently trained RL policy proposes an action $a_t^{\text{RL}}$, which is then checked and, when necessary, overridden by the safety supervisor before physical actuation.
+
+The supervisor operates via three independent safety monitors:
+\begin{enumerate}
+    \item \textbf{Time-to-Collision (TTC) Monitor:} Computes forward range to preceding vehicles and pedestrians using LiDAR and relative velocity:
+    \begin{equation}
+    \text{TTC} = \frac{d_{\text{front}}}{v_{\text{rel}}}
+    \end{equation}
+    If $\text{TTC} < \tau_{\text{threshold}} = 1.5$ s, the supervisor commands maximum braking $a_{\text{cmd}} = -1.0$.
+    \item \textbf{Road Boundary Monitor:} Computes vehicle distance to the lateral curb boundary. If the vehicle approaches within 0.4 m of the boundary, a proportional steering correction $\delta_{\text{safe}} = -k_p d_{\text{err}}$ is injected to prevent off-road departure.
+    \item \textbf{Traffic Light Monitor:} Monitors signal state at intersections. When a red light is active and distance to the stopline is $< 12.0$ m, braking is applied until the signal turns green.
+\end{enumerate}
+
+Importantly, the supervisor operates strictly as a \textbf{runtime filter} ($\mathcal{S}: (a_t^{\text{RL}}, s_t) \to a_t^{\text{safe}}$) and does \textbf{not} modify policy weights $\theta$ or inject training loss gradients.

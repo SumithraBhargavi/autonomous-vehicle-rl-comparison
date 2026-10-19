@@ -1,0 +1,14 @@
+{
+  "timesteps": 140000,
+  "episodes": 3,
+  "success_rate": 0.0,
+  "collision_rate": 0.0,
+  "offroad_rate": 0.0,
+  "overshoot_rate": 0.0,
+  "traffic_light_violation_rate": 0.0,
+  "mean_route_completion": 0.3238787748944811,
+  "mean_duration_s": 81.83333333333333,
+  "mean_reward": -776.1607174749305,
+  "safety_override_counts": "{\"obstacle_braking\": 0, \"obstacle_steering\": 50, \"traffic_signal_braking\": 0}",
+  "selection_score": 0.3238787748944811
+}

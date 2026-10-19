@@ -1,0 +1,84 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{cite}
+\usepackage{framed}
+\usepackage{a4wide}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage{xpatch}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{subcaption}
+
+\graphicspath{{figures/}{./}}
+
+% Center chapter titles (preserving official university template patch)
+\makeatletter
+\patchcmd{\@makechapterhead}{\vspace*{50\p@}}{\vspace*{0\p@}}{}{}
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\vspace*{0\p@}}{}{}
+\xpatchcmd{\@makeschapterhead}{%
+  \Huge \bfseries  #1\par\nobreak%
+}{%
+  \Huge \bfseries\centering #1\par\nobreak%
+}{\typeout{Patched makeschapterhead}}{\typeout{patching of @makeschapterhead failed}}
+\xpatchcmd{\@makechapterhead}{%
+  \huge\bfseries \@chapapp\space \thechapter
+}{%
+  \huge\bfseries\centering \@chapapp\space \thechapter
+}{\typeout{Patched @makechapterhead}}{\typeout{Patching of @makechapterhead failed}}
+\makeatother
+
+\linespread{1.5}
+
+\begin{document}
+
+% Front Matter
+\input{pages/title_page.tex}
+\newpage
+\input{pages/certificate.tex}
+\newpage
+\input{pages/declaration.tex}
+\newpage
+\input{pages/abstract.tex}
+\newpage
+\pagenumbering{roman}
+\input{pages/acknowledgement.tex}
+\newpage
+
+% Lists and Navigation
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+% Main Chapters
+\input{chapters/01_introduction.tex}
+\newpage
+\input{chapters/02_literature_review.tex}
+\newpage
+\input{chapters/03_methodology.tex}
+\newpage
+\input{chapters/04_experimental_setup.tex}
+\newpage
+\input{chapters/05_results.tex}
+\newpage
+\input{chapters/06_discussion.tex}
+\newpage
+\input{chapters/07_limitations_future_work.tex}
+\newpage
+\input{chapters/08_conclusion.tex}
+\newpage
+
+% References
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

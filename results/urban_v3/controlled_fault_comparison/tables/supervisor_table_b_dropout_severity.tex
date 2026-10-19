@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{RL + Safety Supervisor: Route Progress and Degradation Across LiDAR Beam Dropout Severities}
+\label{tab:supervisor_dropout_severity}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Clean} & \textbf{Drop 10} & \textbf{$\Delta$ PP} & \textbf{Drop 25} & \textbf{$\Delta$ PP} & \textbf{Drop 50} & \textbf{$\Delta$ PP} \\
+\hline
+\textbf{DQN} & 51.1\% & 39.3\% & +11.9 & 42.1\% & +9.0 & 35.6\% & +15.6 \\
+\textbf{PPO} & 55.6\% & 52.0\% & +3.6 & 52.3\% & +3.3 & 56.4\% & -0.9 \\
+\textbf{SAC} & 32.2\% & 38.1\% & -5.9 & 37.7\% & -5.5 & 40.0\% & -7.9 \\
+\textbf{DDPG} & 36.1\% & 44.0\% & -7.9 & 49.2\% & -13.1 & 46.9\% & -10.9 \\
+\hline
+\end{tabular}
+\end{table}

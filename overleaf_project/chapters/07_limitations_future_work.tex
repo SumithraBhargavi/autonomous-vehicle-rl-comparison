@@ -1,0 +1,32 @@
+\chapter{Limitations and Future Work}
+
+\section{Introduction}
+While the experimental findings provide deep empirical insights into deep reinforcement learning and runtime safety supervision, several modeling and simulation constraints must be transparently disclosed. This chapter outlines these limitations and delineates concrete directions for future research.
+
+\section{Limitations of the Current Study}
+
+\subsection{Physical Simulation Fidelity}
+The \texttt{urban\_v3} simulation utilizes a continuous 2D kinematic bicycle model with tire steering limits, velocity drag, and lateral slip approximations. While effective for planar trajectory planning, this model does not capture:
+\begin{itemize}
+    \item Full 3D vehicle multi-body dynamics, including suspension roll, pitch, chassis heave, and vertical tire loading.
+    \item Complex road-tire friction dynamics under adverse weather conditions (e.g., hydroplaning on wet asphalt, black ice, or gravel transitions).
+    \item Non-planar terrain elevations, bank angles, and grade variations.
+\end{itemize}
+
+\subsection{Actor Density and Behavioral Diversity}
+The residential evaluation scenario features three dynamic background vehicles, one crossing pedestrian, and one static roadside obstacle. While sufficient to induce realistic reactive braking and obstacle avoidance, this traffic density does not reflect dense urban gridlock or aggressive non-ego driver behaviors (such as sudden cut-ins or blind lane changes).
+
+\subsection{Heuristic Nature of the Supervisor}
+The runtime safety supervisor is designed around deterministic geometric corridors, time-to-collision thresholds, and boundary potential fields. While highly reliable for instantaneous hazard avoidance, the supervisor does not solve long-horizon multi-step combinatorial games and may occasionally execute over-conservative braking at complex intersections.
+
+\subsection{Raw DQN Cornering Limitations}
+Due to discrete steering bins, unassisted raw DQN cannot perform infinitesimal steering trimming along high-curvature bends, leading to boundary departures when the supervisor is inactive.
+
+\section{Future Work}
+To address these limitations, several promising research trajectories are identified:
+\begin{enumerate}
+    \item \textbf{Continuous Action-Space Hybridization:} Investigating hybrid discrete-continuous architectures (e.g., Parameterized DQN or hybrid action representations) that combine the training stability of Q-learning with the smooth steering precision of actor-critic methods.
+    \item \textbf{Differentiable Control Barrier Functions (CBFs):} Replacing hardcoded heuristic safety monitors with formal Control Barrier Functions integrated directly into the policy optimization loss, guaranteeing forward invariance while maximizing policy agency.
+    \item \textbf{Sensor Fusion and Attention Mechanisms:} Incorporating spatial-temporal attention transformers over multi-modal sensor inputs (camera, LiDAR, and radar) to improve robustness against localized sensor occlusions.
+    \item \textbf{Hardware-in-the-Loop (HIL) and Real-World Transfer:} Transitioning the trained policies to scaled 1:10 autonomous vehicle testbeds (such as F1TENTH or AWS DeepRacer) to investigate the sim-to-real transfer gap under physical latency and sensor noise.
+\end{enumerate}

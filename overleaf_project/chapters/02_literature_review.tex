@@ -1,0 +1,53 @@
+\chapter{Literature Review}
+
+\section{Introduction}
+The development of motion planning and control systems for autonomous vehicles has evolved from classical rule-based heuristics and optimal control methods toward data-driven learning architectures \cite{kiran2021deep}. In this chapter, we survey the theoretical foundations of deep reinforcement learning, examine its specific applications in autonomous driving, investigate safe reinforcement learning frameworks, and identify key gaps in the current state of the art.
+
+\section{Deep Reinforcement Learning Foundations}
+
+\subsection{Value-Based Methods: Deep Q-Networks (DQN)}
+Mnih et al. \cite{mnih2015human} introduced the Deep Q-Network (DQN), bridging reinforcement learning with deep neural networks by approximating the optimal action-value function $Q^*(s, a)$ via:
+\begin{equation}
+Q(s, a; \theta) \approx \mathbb{E}_{s' \sim \mathcal{P}} \left[ r + \gamma \max_{a'} Q(s', a'; \theta^-) \;\middle|\; s, a \right]
+\end{equation}
+Key innovations including experience replay and a separate target network parameter vector $\theta^-$ enabled stable convergence in high-dimensional state spaces. In autonomous driving, DQN provides robust discrete decision-making (e.g., discrete steering and throttle bands), avoiding continuous optimization instabilities.
+
+\subsection{On-Policy Policy Gradients: Proximal Policy Optimization (PPO)}
+Schulman et al. \cite{schulman2017proximal} proposed Proximal Policy Optimization (PPO) to overcome the sample inefficiency and step-size vulnerability of standard policy gradient algorithms. By employing a clipped surrogate objective:
+\begin{equation}
+L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left( r_t(\theta)\hat{A}_t, \; \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t \right) \right]
+\end{equation}
+where $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\text{old}}}(a_t|s_t)}$ and $\hat{A}_t$ is the generalized advantage estimator, PPO achieves stable continuous control with monotonic policy improvement.
+
+\subsection{Maximum Entropy Off-Policy: Soft Actor-Critic (SAC)}
+Haarnoja et al. \cite{haarnoja2018soft} formulated Soft Actor-Critic (SAC), optimizing an augmented maximum entropy objective:
+\begin{equation}
+J(\pi) = \sum_{t=0}^T \mathbb{E}_{(s_t, a_t) \sim \rho_\pi} \left[ r(s_t, a_t) + \alpha \mathcal{H}(\pi(\cdot|s_t)) \right]
+\end{equation}
+where $\mathcal{H}(\pi) = -\log \pi(a_t|s_t)$ represents policy entropy and $\alpha$ is a temperature parameter balancing reward maximization with exploratory stochasticity. SAC utilizes twin Q-networks to mitigate positive value overestimation bias, making it one of the most effective continuous benchmarks in robotic manipulation and driving.
+
+\subsection{Deterministic Actor-Critic: Deep Deterministic Policy Gradient (DDPG)}
+Lillicrap et al. \cite{lillicrap2016continuous} extended the deterministic policy gradient theorem to continuous spaces using DDPG. Combining an actor network $\mu(s|\theta^\mu)$ with a critic network $Q(s, a|\theta^Q)$, DDPG updates policy parameters via the chain rule:
+\begin{equation}
+\nabla_{\theta^\mu} J \approx \mathbb{E}_{s_t \sim \mathcal{D}} \left[ \nabla_a Q(s, a|\theta^Q)\big|_{a=\mu(s)} \nabla_{\theta^\mu} \mu(s|\theta^\mu) \right]
+\end{equation}
+While computationally efficient, DDPG is notoriously sensitive to hyperparameter tuning and Q-value overestimation, frequently leading to brittle policies.
+
+\section{Safe Reinforcement Learning and Runtime Shielding}
+Autonomous vehicle deployment requires guarantees that exploratory actions do not result in catastrophic physical damage \cite{garcia2015comprehensive}. Two primary approaches exist:
+\begin{enumerate}
+    \item \textbf{Constrained Optimization (CMDPs):} Enforces safety constraints during training via Lagrangian multipliers or reward penalties. However, in stochastic environments, constraint satisfaction is only guaranteed in expectation, allowing occasional catastrophic violations during execution.
+    \item \textbf{Runtime Shielding / Safety Supervisors:} As formalized by Alshiekh et al. \cite{alshiekh2018safe} and Shalev-Shwartz et al. \cite{shalev2017formal}, a runtime shield operates as an active safety filter placed between the learning policy and the actuator. When the nominal RL policy proposes an action $a_t^{\text{RL}}$ that leads to an inevitable collision set or road departure, the shield overrides it with an emergency or safe corrective action $a_t^{\text{safe}}$.
+\end{enumerate}
+
+\section{Sensor Fault-Tolerance in Autonomous Systems}
+Autonomous perception pipelines rely heavily on Light Detection and Ranging (LiDAR) to measure spatial proximity to obstacles. In practical operation, LiDAR returns suffer from atmospheric backscatter, ambient solar noise, surface absorption, and sensor hardware failures. While classical robotics employs Kalman filtering or particle filters to accommodate measurement noise, end-to-end deep reinforcement learning models often experience significant performance degradation when input distributions deviate from training observations.
+
+\section{Research Gap and Chapter Summary}
+Although extensive literature exists on individual DRL algorithms, prior work exhibits substantial gaps:
+\begin{itemize}
+    \item Most studies evaluate only a single algorithm family (e.g., PPO in highway environments or DQN in grid worlds), preventing direct comparisons of discrete versus continuous dynamics under identical reward structures.
+    \item The interaction between runtime safety supervisors and policy autonomy is rarely audited. Many studies report high success rates under supervisor assistance without measuring whether the RL policy or the supervisor is actually driving the vehicle.
+    \item Systematic fault-tolerance evaluations under controlled LiDAR noise and beam dropouts are scarce in urban benchmark literature.
+\end{itemize}
+This research directly addresses these gaps by evaluating DQN, PPO, SAC, and DDPG across 1,200 controlled episodes, measuring both outcome metrics and internal policy agency.

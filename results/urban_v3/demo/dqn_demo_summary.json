@@ -1,0 +1,15 @@
+{
+  "seed": 202,
+  "checkpoint": "C:\\Users\\SUMITHRA\\OneDrive\\Documents\\RL Project\\models\\urban_v3\\runs\\urban_v3_submission_20261005_200333\\dqn\\seed_202\\model_final.zip",
+  "checkpoint_load_mode": "full_checkpoint",
+  "total_steps": 172,
+  "total_reward": 142.85676013530662,
+  "final_route_progress": 0.9855729580033468,
+  "destination_completed": true,
+  "collision": false,
+  "off_road": false,
+  "average_speed": 6.556558465212923,
+  "maximum_speed": 10.187367665391106,
+  "safety_overrides": 0,
+  "demo_assist_count": 95
+}

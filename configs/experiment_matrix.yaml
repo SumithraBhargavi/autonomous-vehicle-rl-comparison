@@ -1,0 +1,61 @@
+experiments:
+  CLEAN_BASELINE:
+    gaussian_noise: 0.0
+    beam_dropout: 0.0
+    sector_dropout: 0.0
+    track_id: TRACK_02
+    traffic_density: low
+    road_condition: NORMAL
+  NOISE_10:
+    gaussian_noise: 0.1
+    beam_dropout: 0.0
+    sector_dropout: 0.0
+  NOISE_25:
+    gaussian_noise: 0.25
+    beam_dropout: 0.0
+    sector_dropout: 0.0
+  NOISE_50:
+    gaussian_noise: 0.5
+    beam_dropout: 0.0
+    sector_dropout: 0.0
+  DROPOUT_10:
+    gaussian_noise: 0.0
+    beam_dropout: 0.1
+    sector_dropout: 0.0
+  DROPOUT_25:
+    gaussian_noise: 0.0
+    beam_dropout: 0.25
+    sector_dropout: 0.0
+  DROPOUT_50:
+    gaussian_noise: 0.0
+    beam_dropout: 0.5
+    sector_dropout: 0.0
+  COMBINED_DEGRADATION:
+    gaussian_noise: 0.25
+    beam_dropout: 0.25
+    sector_dropout: 0.05
+  UNSEEN_TRACK:
+    track_id: TRACK_05
+  TRAFFIC_LOW:
+    traffic_density: low
+  TRAFFIC_MEDIUM:
+    traffic_density: medium
+  TRAFFIC_HIGH:
+    traffic_density: high
+  LOW_FRICTION:
+    road_condition: REDUCED_FRICTION
+
+train_tracks:
+  - TRACK_01
+  - TRACK_02
+  - TRACK_03
+validation_tracks:
+  - TRACK_04
+test_tracks:
+  - TRACK_05
+
+algorithms:
+  - dqn
+  - ppo
+  - sac
+  - ddpg

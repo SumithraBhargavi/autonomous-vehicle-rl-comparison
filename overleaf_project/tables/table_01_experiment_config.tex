@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{System and Experimental Evaluation Configuration}
+\label{tab:exp_config}
+\small
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Configuration Parameter} & \textbf{Specification / Value} \\
+\hline
+Simulation Platform & \texttt{urban\_v3} (\texttt{UrbanDrivingEnv}) \\
+Road Network Topology & Connected Multi-Segment Residential Layout (350 m trajectory) \\
+Origin / Destination Waypoints & Start: \texttt{west\_end} ($x \approx 30.0, y \approx 70.0$), Goal: \texttt{east\_end} ($x \approx 310.0, y \approx 200.0$) \\
+Vehicle Dynamics Model & Continuous Kinematic Bicycle Model with Steering Limits and Drag \\
+Observation Space & $\mathbb{R}^{27}$ (16-beam LiDAR, speed, steer, waypoint bearing/distance, traffic light) \\
+Perception Array & $360^\circ$ Synthetic LiDAR (16 rays, 40.0 m range) \\
+Non-Ego Dynamic Traffic & 3 Passenger Vehicles (Intelligent Driver Model car-following) \\
+Vulnerable Road Users (VRUs) & 1 Crossing Pedestrian with Reactive Trajectory \\
+Static Hazards & 1 Roadside Static Collision Obstacle \\
+Traffic Signal Controls & 1 Three-Phase Signalized Intersection (Green $\to$ Amber $\to$ Red) \\
+Evaluated Algorithms & DQN (Discrete), PPO (On-Policy), SAC (Max-Entropy), DDPG (Deterministic) \\
+Training Checkpoints & Final Reward-Fixed Lineage (\texttt{models/urban\_v3/runs/urban\_v3\_final\_reward\_fixed/}) \\
+Training Replicate Seeds & Seed 101, Seed 202, Seed 303 (12 total checkpoints, 100\% frozen) \\
+Clean Evaluation Sample & 20 Fixed Episode Seeds per Model Replicate (240 RAW + 240 RL + Safety Supervisor Episodes) \\
+Fault Injection Conditions & Clean, Gaussian Noise ($\sigma = 0.15$), Beam Dropout ($p = 0.20$), Combined Faults \\
+Total Simulated Episodes & 1,200 Uniquely Executed Episodes (1,440 Condition Observations) \\
+\hline
+\end{tabular}
+\end{table}

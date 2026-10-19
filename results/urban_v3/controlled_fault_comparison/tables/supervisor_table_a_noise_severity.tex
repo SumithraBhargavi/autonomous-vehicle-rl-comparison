@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{RL + Safety Supervisor: Route Progress and Degradation Across Gaussian LiDAR Noise Severities}
+\label{tab:supervisor_noise_severity}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Clean} & \textbf{Noise 10} & \textbf{$\Delta$ PP} & \textbf{Noise 25} & \textbf{$\Delta$ PP} & \textbf{Noise 50} & \textbf{$\Delta$ PP} \\
+\hline
+\textbf{DQN} & 51.1\% & 44.0\% & +7.2 & 49.4\% & +1.7 & 47.7\% & +3.4 \\
+\textbf{PPO} & 55.6\% & 50.3\% & +5.3 & 47.7\% & +7.9 & 48.0\% & +7.6 \\
+\textbf{SAC} & 32.2\% & 37.5\% & -5.4 & 38.8\% & -6.6 & 36.9\% & -4.7 \\
+\textbf{DDPG} & 36.1\% & 48.9\% & -12.8 & 44.7\% & -8.6 & 47.1\% & -11.0 \\
+\hline
+\end{tabular}
+\end{table}
